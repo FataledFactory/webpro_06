@@ -63,4 +63,53 @@ app.get("/janken", (req, res) => {
   res.render( 'janken', display );
 });
 
+// ここから新しい「じゃんけん2」の処理
+app.get("/janken2", (req, res) => {
+  let hand = req.query.hand;
+  let win = Number(req.query.win);
+  let total = Number(req.query.total);
+
+  console.log({hand, win, total});
+
+  const num = Math.floor(Math.random() * 3 + 1);
+  let cpu = '';
+  let judgement = '';
+
+  if (num == 1) cpu = 'グー';
+  else if (num == 2) cpu = 'チョキ';
+  else cpu = 'パー';
+
+  // 勝敗判定（現時点では元のコードを維持）
+  
+if (hand === cpu) {
+  // あいこ
+  judgement = 'あいこ';
+} else if (
+  (hand === 'グー' && cpu === 'チョキ') ||
+  (hand === 'チョキ' && cpu === 'パー') ||
+  (hand === 'パー' && cpu === 'グー')
+) {
+  // 勝ち
+  judgement = '勝ち';
+  win += 1;
+} else {
+  // 負け
+  judgement = '負け';
+}
+
+// 対戦回数を1増やす
+total += 1;
+
+
+  const display = {
+    your: hand,
+    cpu: cpu,
+    judgement: judgement,
+    win: win,
+    total: total
+  };
+
+  res.render('janken2', display);
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
