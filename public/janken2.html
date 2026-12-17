@@ -1,21 +1,28 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <title>じゃんけん2</title>
+    <meta charset="UTF-8">
+    <title>じゃんけん</title>
 </head>
 <body>
-  <h1>じゃんけん2</h1>
-  <form action="/janken2" method="get">
-    <fieldset>
-      <legend>何を出す？</legend>
-      <label><input type="radio" name="hand" value="グー" required>グー</label>
-      <label><input type="radio" name="hand" value="チョキ" required>チョキ</label>
-      <label><input type="radio" name="hand" value="パー" required>パー</label>
-    </fieldset>
-    <input type="hidden" name="win" value="0">
-    <input type="hidden" name="total" value="0">
-    <input type="submit" value="じゃんけん ポン">
-  </form>
+    
+<form action="/janken2" method="get">
+  <p>じゃんけんの手を選んでください</p>
+
+  <input type="radio" name="hand" id="gu" value="グー" required>
+  <label for="gu">グー</label>
+
+  <input type="radio" name="hand" id="choki" value="チョキ">
+  <label for="choki">チョキ</label>
+
+  <input type="radio" name="hand" id="pa" value="パー">
+  <label for="pa">パー</label>
+
+  <input type="submit" value="じゃんけん ポン！">
+
+  <input type="hidden" name="win" value="0">
+  <input type="hidden" name="total" value="0">
+</form>
+
 </body>
 </html>
