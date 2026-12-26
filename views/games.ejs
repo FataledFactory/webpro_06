@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>ゲーム管理</title>
+</head>
+<body>
+  <h2>ゲーム一覧</h2>
+
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>ゲーム名</th>
+      <th>ジャンル</th>
+      <th>進捗の種類</th>
+      <th>進捗</th>
+      <th>操作</th>
+    </tr>
+
+    <% for (let game of data) { %>
+      <tr>
+        <td><%= game.id %></td>
+        <td><%= game.name %></td>
+        <td><%= game.genre %></td>
+        <td><%= game.progressType %></td>
+        <td><%= game.progress %></td>
+        <td>
+          <a href="/game_edit?id=<%= game.id %>">編集</a>
+          <a href="/game_detail?id=<%= game.id %>">詳細</a>
+          <form action="/game_delete" method="post"
+            onsubmit="return confirm('削除しますか？')">
+             <input type="hidden" name="id" value="<%= game.id %>">
+             <button type="submit">削除</button>
+          </form>
+        </td>
+      </tr>
+    <% } %>
+  </table>
+
+  <a href="/public/game_add.html">ゲームを登録する</a>
+</body>
+</html>

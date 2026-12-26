@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>ゲーム詳細</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 20px; color: #203047; }
+    table { border-collapse: collapse; width: 100%; max-width: 520px; }
+    th, td { border: 1px solid #b9c8d9; padding: 10px; text-align: left; }
+    th { background: #e5eef9; }
+  </style>
+</head>
+<body>
+  <h2><%= game.name %> の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><th>ID</th><td><%= game.id %></td></tr>
+    <tr><th>ゲーム名</th><td><%= game.name %></td></tr>
+    <tr><th>ジャンル</th><td><%= game.genre %></td></tr>
+    <tr><th>進捗の種類</th><td><%= game.progressType %></td></tr>
+    <tr><th>進捗</th><td><%= game.progress %></td></tr>
+  </table>
+
+  <a href="/game_edit?id=<%= game.id %>">編集</a>
+  <a href="/games">一覧に戻る</a>
+</body>
+</html>

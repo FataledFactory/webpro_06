@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>大学課題管理</title>
+</head>
+<body>
+  <h2>大学課題一覧</h2>
+
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>課題名</th>
+      <th>科目名</th>
+      <th>提出状況</th>
+      <th>提出期限</th>
+      <th>操作</th>
+    </tr>
+
+    <% for (let assignment of data) { %>
+      <tr>
+        <td><%= assignment.id %></td>
+        <td><%= assignment.title %></td>
+        <td><%= assignment.subject %></td>
+        <td><%= assignment.status %></td>
+        <td><%= assignment.deadline %></td>
+        <td>
+          <a href="/assignment_edit?id=<%= assignment.id %>">編集</a>
+          <a href="/assignment_detail?id=<%= assignment.id %>">詳細</a>
+          <form action="/assignment_delete" method="post"
+            onsubmit="return confirm('削除しますか？')">
+             <input type="hidden" name="id" value="<%= assignment.id %>">
+             <button type="submit">削除</button>
+          </form>
+        </td>
+      </tr>
+    <% } %>
+  </table>
+
+  <a href="/public/assignment_add.html">大学課題を登録する</a>
+</body>
+</html>

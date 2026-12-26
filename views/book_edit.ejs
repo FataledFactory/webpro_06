@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>書籍編集</title>
+</head>
+<body>
+  <h2>書籍を編集する</h2>
+
+  <form action="/book_update" method="post">
+    <input type="hidden" name="id" value="<%= book.id %>">
+
+    <label for="title">書籍名</label>
+    <input type="text" name="title" id="title"
+           value="<%= book.title %>" required>
+    <br>
+
+    <label for="author">著者</label>
+    <input type="text" name="author" id="author"
+           value="<%= book.author %>" required>
+    <br>
+
+    <label for="status">読書状況</label>
+    <input type="text" name="status" id="status"
+           value="<%= book.status %>" required>
+    <br>
+
+    <label for="page">読んだページ</label>
+    <input type="number" name="page" id="page"
+           value="<%= book.page %>" required>
+    <br>
+
+    <input type="submit" value="更新する">
+  </form>
+
+  <a href="/books">一覧に戻る</a>
+</body>
+</html>

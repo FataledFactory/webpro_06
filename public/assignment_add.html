@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>大学課題登録</title>
+</head>
+<body>
+  <h2>大学課題を登録する</h2>
+
+  <form action="/assignment_add" method="post">
+    <label for="title">課題名</label>
+    <input type="text" name="title" id="title" required>
+    <br>
+
+    <label for="subject">科目名</label>
+    <input type="text" name="subject" id="subject" required>
+    <br>
+
+    <label for="status">提出状況</label>
+    <input type="text" name="status" id="status" required>
+    <br>
+
+    <label for="deadline">提出期限</label>
+    <input type="date" name="deadline" id="deadline" required>
+    <br>
+
+    <input type="submit" value="登録">
+  </form>
+</body>
+</html>

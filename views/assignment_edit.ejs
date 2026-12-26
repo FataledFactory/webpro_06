@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>大学課題編集</title>
+</head>
+<body>
+  <h2>大学課題を編集する</h2>
+
+  <form action="/assignment_update" method="post">
+    <input type="hidden" name="id" value="<%= assignment.id %>">
+
+    <label for="title">課題名</label>
+    <input type="text" name="title" id="title"
+           value="<%= assignment.title %>" required>
+    <br>
+
+    <label for="subject">科目名</label>
+    <input type="text" name="subject" id="subject"
+           value="<%= assignment.subject %>" required>
+    <br>
+
+    <label for="status">提出状況</label>
+    <input type="text" name="status" id="status"
+           value="<%= assignment.status %>" required>
+    <br>
+
+    <label for="deadline">提出期限</label>
+    <input type="date" name="deadline" id="deadline"
+           value="<%= assignment.deadline %>" required>
+    <br>
+
+    <input type="submit" value="更新する">
+  </form>
+
+  <a href="/assignments">一覧に戻る</a>
+</body>
+</html>

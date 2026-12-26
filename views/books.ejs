@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>書籍管理</title>
+</head>
+<body>
+  <h2>書籍一覧</h2>
+
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>書籍名</th>
+      <th>著者</th>
+      <th>読書状況</th>
+      <th>読んだページ</th>
+      <th>操作</th>
+    </tr>
+
+    <% for (let book of data) { %>
+      <tr>
+        <td><%= book.id %></td>
+        <td><%= book.title %></td>
+        <td><%= book.author %></td>
+        <td><%= book.status %></td>
+        <td><%= book.page %></td>
+        <td>
+          <a href="/book_edit?id=<%= book.id %>">編集</a>
+          <a href="/book_detail?id=<%= book.id %>">詳細</a>
+          <form action="/book_delete" method="post"
+            onsubmit="return confirm('削除しますか？')">
+             <input type="hidden" name="id" value="<%= book.id %>">
+             <button type="submit">削除</button>
+          </form>
+        </td>
+      </tr>
+    <% } %>
+  </table>
+
+  <a href="/public/book_add.html">書籍を登録する</a>
+</body>
+</html>

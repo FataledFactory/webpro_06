@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>ゲーム登録</title>
+</head>
+<body>
+  <h2>ゲームを登録する</h2>
+
+  <form action="/game_add" method="post">
+    <label for="name">ゲーム名</label>
+    <input type="text" name="name" id="name" required>
+    <br>
+
+    <label for="genre">ジャンル</label>
+    <input type="text" name="genre" id="genre" required>
+    <br>
+
+    <label for="progressType">進捗の種類</label>
+    <input type="text" name="progressType" id="progressType" required>
+    <br>
+
+    <label for="progress">進捗</label>
+    <input type="number" name="progress" id="progress" required>
+    <br>
+
+    <input type="submit" value="登録">
+  </form>
+</body>
+</html>

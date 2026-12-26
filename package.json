@@ -1,10 +1,10 @@
 {
-  "name": "node-http-server",
+  "name": "record-management-web",
   "version": "1.0.0",
-  "description": "Node.js example server starter project",
-  "main": "src/index.js",
+  "description": "ゲーム・書籍・大学課題の管理Webアプリケーション",
+  "main": "app9.js",
   "scripts": {
-    "start": "node app4.js"
+    "start": "node app9.js"
   },
   "dependencies": {
     "ejs": "^3.1.10",

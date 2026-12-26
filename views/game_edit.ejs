@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>ゲーム編集</title>
+</head>
+<body>
+  <h2>ゲームを編集する</h2>
+
+  <form action="/game_update" method="post">
+    <input type="hidden" name="id" value="<%= game.id %>">
+
+    <label for="name">ゲーム名</label>
+    <input type="text" name="name" id="name"
+           value="<%= game.name %>" required>
+    <br>
+
+    <label for="genre">ジャンル</label>
+    <input type="text" name="genre" id="genre"
+           value="<%= game.genre %>" required>
+    <br>
+
+    <label for="progressType">進捗の種類</label>
+    <input type="text" name="progressType" id="progressType"
+           value="<%= game.progressType %>" required>
+    <br>
+
+    <label for="progress">進捗</label>
+    <input type="number" name="progress" id="progress"
+           value="<%= game.progress %>" required>
+    <br>
+
+    <input type="submit" value="更新する">
+  </form>
+
+  <a href="/games">一覧に戻る</a>
+</body>
+</html>
